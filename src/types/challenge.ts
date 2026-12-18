@@ -4,13 +4,19 @@ export interface TestCase {
   output: string;
 }
 
+export type ProgrammingLanguage = 'javascript' | 'python' | 'cpp';
+
+export interface LanguageCode {
+  starterCode: string;
+  solution: string;
+}
+
 export interface Challenge {
   id: string;
   title: string;
   description: string;
   difficulty: 'Easy' | 'Medium' | 'Hard';
   tags: string[];
-  starterCode: string;
-  solution: string;
+  languages: Record<ProgrammingLanguage, LanguageCode>;
   testCases: TestCase[];
 }
