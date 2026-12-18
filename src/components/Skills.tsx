@@ -6,11 +6,12 @@ interface SkillCategoryProps {
   title: string;
   skills: string[];
   className?: string;
+  style?: React.CSSProperties; // Add this line to include style prop in the interface
 }
 
-const SkillCategory: React.FC<SkillCategoryProps> = ({ title, skills, className }) => {
+const SkillCategory: React.FC<SkillCategoryProps> = ({ title, skills, className, style }) => {
   return (
-    <div className={cn("glass p-6 rounded-2xl", className)}>
+    <div className={cn("glass p-6 rounded-2xl", className)} style={style}>
       <h3 className="text-xl font-semibold mb-4">{title}</h3>
       <div className="flex flex-wrap gap-3">
         {skills.map((skill, index) => (
