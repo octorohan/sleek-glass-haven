@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Projects from '@/components/Projects';
@@ -8,6 +9,7 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import ChatbotButton from '@/components/ChatbotButton';
 import Chatbot from '@/components/Chatbot';
+import { Code } from 'lucide-react';
 
 const Index = () => {
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -34,6 +36,15 @@ const Index = () => {
       {/* AI Chatbot */}
       <ChatbotButton isOpen={isChatOpen} onClick={toggleChat} />
       <Chatbot isOpen={isChatOpen} onClose={() => setIsChatOpen(false)} />
+      
+      {/* Quick access to coding challenges */}
+      <Link
+        to="/challenges"
+        className="fixed left-6 bottom-6 z-50 flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-secondary text-secondary-foreground shadow-lg shadow-secondary/20 hover:shadow-xl hover:shadow-secondary/30 transition-all duration-300"
+      >
+        <Code size={18} />
+        <span>Try Coding Challenges</span>
+      </Link>
     </div>
   );
 };
