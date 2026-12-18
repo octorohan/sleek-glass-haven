@@ -35,4 +35,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: https://rohanportfolio-xi.vercel.app/sitemap.xml

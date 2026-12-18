@@ -60,7 +60,7 @@ test.describe('SEO, AI Crawler Visibility & Browser Security', () => {
       expect(robots).toContain(`User-agent: ${bot}`);
     }
     expect(robots).toContain('Allow: /');
-    expect(robots).toContain('Sitemap: /sitemap.xml');
+    expect(robots).toContain('Sitemap: https://rohanportfolio-xi.vercel.app/sitemap.xml');
 
     // Verify sitemap uses valid Sitemaps 0.9 namespace & absolute URLs for all primary routes
     const sitemap = bodies['/sitemap.xml'];
