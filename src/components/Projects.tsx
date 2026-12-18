@@ -13,8 +13,9 @@ const Projects: React.FC = () => {
       description: 'An ultra-low latency stranger chat application built for students to connect with peers anonymously. Features include real-time messaging, user matching algorithms, and end-to-end encryption.',
       image: 'https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&q=80&w=2670&ixlib=rb-4.0.3',
       technologies: ['React', 'Node.js', 'WebSockets', 'Redis', 'MongoDB'],
-      liveUrl: 'https://kgpeers.netlify.app/',
-      githubUrl: 'https://github.com/octorohan/kgpeers'
+      liveUrl: '#',
+      githubUrl: 'https://github.com/octorohan/kgpeers-chat-connect.git',
+      customDemo: true
     },
     {
       id: 2,
@@ -23,15 +24,15 @@ const Projects: React.FC = () => {
       image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&q=80&w=2669&ixlib=rb-4.0.3',
       technologies: ['Next.js', 'Express', 'PostgreSQL', 'Redux', 'AWS S3'],
       liveUrl: 'https://kharagpur-marketplace.vercel.app/',
-      githubUrl: 'https://github.com/octorohan/kgp-bazzar',
-      customDemo: true
+      githubUrl: 'https://github.com/octorohan/kharagpur-marketplace.git',
+      customDemo: false
     }
   ];
 
   const handleProjectClick = (project) => {
     if (project.customDemo) {
       toast({
-        title: "KGP Prime BAZZAR",
+        title: "KGPeers",
         description: "Coming soon 🚧",
         duration: 3000
       });
