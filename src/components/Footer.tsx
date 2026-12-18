@@ -18,16 +18,16 @@ const Footer: React.FC = () => {
         </div>
         
         <div className="flex justify-center space-x-6 mb-8">
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+          <a href="https://github.com/octorohan" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
             <Github size={20} />
           </a>
-          <a href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+          <a href="https://linkedin.com/in/rohan-datusalia-553ba02a2" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
             <Linkedin size={20} />
           </a>
           <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
             <Twitter size={20} />
           </a>
-          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+          <a href="https://www.instagram.com/rohan_datusalia/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
             <Instagram size={20} />
           </a>
         </div>

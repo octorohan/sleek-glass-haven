@@ -76,7 +76,7 @@ const Hero: React.FC = () => {
               
               <div className="absolute inset-0 transition-opacity duration-500" style={{ opacity: showPhoto ? 1 : 0 }}>
                 <img 
-                  src="https://images.unsplash.com/photo-1649972904349-6e44c42644a7?auto=format&fit=crop&q=80&w=987&ixlib=rb-4.0.3"
+                  src="/lovable-uploads/449ab59b-3cd5-453c-8232-408d56eb9c56.png"
                   alt="Rohan's photo" 
                   className="w-full h-full object-cover"
                   loading="eager"

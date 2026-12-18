@@ -2,6 +2,7 @@
 import React from 'react';
 import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import Button from './Button';
+import { useToast } from '@/hooks/use-toast';
 
 const ContactLink: React.FC<{
   href: string;
@@ -24,6 +25,20 @@ const ContactLink: React.FC<{
 };
 
 const Contact: React.FC = () => {
+  const { toast } = useToast();
+  
+  const handleContactClick = () => {
+    // Open email client
+    window.location.href = "mailto:rohanofficialpurpose@gmail.com?subject=Let's%20Discuss%20a%20Project&body=Hi%20Rohan,%0A%0AI'd%20like%20to%20discuss%20a%20project%20with%20you.%0A%0ABest%20regards,";
+    
+    // Show toast notification
+    toast({
+      title: "Email Client Opened",
+      description: "Sending an email to rohanofficialpurpose@gmail.com",
+      duration: 3000,
+    });
+  };
+  
   return (
     <section id="contact" className="py-24 relative overflow-hidden">
       {/* Gradient background */}
@@ -80,7 +95,7 @@ const Contact: React.FC = () => {
                 If you have a project in mind that needs clean, user-friendly interfaces, I'd love to hear about it!
               </p>
               
-              <Button withIcon className="mx-auto">
+              <Button onClick={handleContactClick} withIcon className="mx-auto">
                 <Mail size={18} /> Let's Discuss
               </Button>
             </div>

@@ -11,6 +11,7 @@ interface ProjectCardProps {
   liveUrl?: string;
   githubUrl?: string;
   className?: string;
+  onDemoClick?: () => boolean;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -20,9 +21,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   technologies,
   liveUrl,
   githubUrl,
-  className
+  className,
+  onDemoClick
 }) => {
   const [isHovered, setIsHovered] = useState(false);
+  
+  const handleDemoClick = (e: React.MouseEvent) => {
+    if (onDemoClick && !onDemoClick()) {
+      e.preventDefault();
+    }
+  };
   
   return (
     <div 
@@ -75,6 +83,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 text-sm font-medium px-3 py-2 bg-primary/90 hover:bg-primary rounded-lg transition-colors"
+                onClick={handleDemoClick}
               >
                 <ExternalLink size={16} />
                 Live Demo

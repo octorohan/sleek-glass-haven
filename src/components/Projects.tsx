@@ -1,29 +1,45 @@
 
 import React from 'react';
 import ProjectCard from './ProjectCard';
-
-const projects = [
-  {
-    id: 1,
-    title: 'KGPeers',
-    description: 'An ultra-low latency stranger chat application built for students to connect with peers anonymously. Features include real-time messaging, user matching algorithms, and end-to-end encryption.',
-    image: 'https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&q=80&w=2670&ixlib=rb-4.0.3',
-    technologies: ['React', 'Node.js', 'WebSockets', 'Redis', 'MongoDB'],
-    liveUrl: 'https://kgpeers.netlify.app/',
-    githubUrl: 'https://github.com/octorohan/kgpeers'
-  },
-  {
-    id: 2,
-    title: 'KGP Prime BAZZAR',
-    description: 'A scalable marketplace platform for campus students to buy, sell, and trade items. Includes features like real-time notifications, secure payment integration, and an intelligent recommendation system.',
-    image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&q=80&w=2669&ixlib=rb-4.0.3',
-    technologies: ['Next.js', 'Express', 'PostgreSQL', 'Redux', 'AWS S3'],
-    liveUrl: 'https://kgp-bazzar.vercel.app/',
-    githubUrl: 'https://github.com/octorohan/kgp-bazzar'
-  }
-];
+import { useToast } from '@/hooks/use-toast';
 
 const Projects: React.FC = () => {
+  const { toast } = useToast();
+  
+  const projects = [
+    {
+      id: 1,
+      title: 'KGPeers',
+      description: 'An ultra-low latency stranger chat application built for students to connect with peers anonymously. Features include real-time messaging, user matching algorithms, and end-to-end encryption.',
+      image: 'https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&q=80&w=2670&ixlib=rb-4.0.3',
+      technologies: ['React', 'Node.js', 'WebSockets', 'Redis', 'MongoDB'],
+      liveUrl: 'https://kgpeers.netlify.app/',
+      githubUrl: 'https://github.com/octorohan/kgpeers'
+    },
+    {
+      id: 2,
+      title: 'KGP Prime BAZZAR',
+      description: 'A scalable marketplace platform for campus students to buy, sell, and trade items. Includes features like real-time notifications, secure payment integration, and an intelligent recommendation system.',
+      image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&q=80&w=2669&ixlib=rb-4.0.3',
+      technologies: ['Next.js', 'Express', 'PostgreSQL', 'Redux', 'AWS S3'],
+      liveUrl: 'https://kharagpur-marketplace.vercel.app/',
+      githubUrl: 'https://github.com/octorohan/kgp-bazzar',
+      customDemo: true
+    }
+  ];
+
+  const handleProjectClick = (project) => {
+    if (project.customDemo) {
+      toast({
+        title: "KGP Prime BAZZAR",
+        description: "Coming soon 🚧",
+        duration: 3000
+      });
+      return false;
+    }
+    return true;
+  };
+
   return (
     <section id="projects" className="py-24 relative overflow-hidden">
       {/* Gradient background */}
@@ -51,6 +67,7 @@ const Projects: React.FC = () => {
               liveUrl={project.liveUrl}
               githubUrl={project.githubUrl}
               className={`transform transition-all duration-700 delay-${index * 200}`}
+              onDemoClick={() => handleProjectClick(project)}
             />
           ))}
         </div>
