@@ -1,0 +1,124 @@
+
+import React, { useRef } from 'react';
+import SkillBar from './SkillBar';
+import { 
+  BrainCircuit, 
+  CodeXml, 
+  Database, 
+  GitBranch, 
+  Globe,
+
+  LayoutGrid, 
+  Server 
+} from 'lucide-react';
+
+const About: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  
+  return (
+    <section id="about" ref={sectionRef} className="py-24 relative overflow-hidden">
+      {/* Gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-background/95 -z-10"></div>
+      <div className="absolute inset-0 opacity-[0.03] bg-noise mix-blend-overlay -z-10"></div>
+      
+      <div className="section-container">
+        <div className="text-center mb-16">
+          <h2 className="heading-lg mb-4">About Me</h2>
+          <div className="w-20 h-1 bg-primary mx-auto rounded-full mb-6"></div>
+          <p className="text-gray-400 max-w-2xl mx-auto">
+            A passionate technologist with a keen interest in building scalable applications 
+            and exploring the frontiers of AI and machine learning.
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div className="glass p-8 rounded-2xl">
+            <h3 className="heading-md mb-6">Who I Am</h3>
+            
+            <div className="space-y-4 text-gray-300">
+              <p>
+                I'm a dedicated full-stack developer with a strong foundation in computer science 
+                principles and modern web technologies. As an IIT Kharagpur student, I've honed my 
+                skills in solving complex problems and building efficient, scalable solutions.
+              </p>
+              
+              <p>
+                My passion lies at the intersection of innovative web development and artificial intelligence. 
+                I enjoy creating systems that not only function flawlessly but also provide exceptional user experiences.
+              </p>
+              
+              <p className="font-semibold text-white">
+                Looking to collaborate on challenging projects that push the boundaries of what's possible 
+                in the digital realm.
+              </p>
+            </div>
+          </div>
+          
+          <div className="glass p-8 rounded-2xl">
+            <h3 className="heading-md mb-6">Technical Expertise</h3>
+            
+            <div className="space-y-6">
+              <SkillBar 
+                name="Frontend Development" 
+                percentage={92} 
+                color="bg-blue-500" 
+                icon={<LayoutGrid size={18} />}
+                delay={300}
+              />
+              
+              <SkillBar 
+                name="Backend & API Development" 
+                percentage={88} 
+                color="bg-green-500" 
+                icon={<Server size={18} />}
+                delay={500}
+              />
+              
+              <SkillBar 
+                name="AI & Machine Learning" 
+                percentage={85} 
+                color="bg-purple-500" 
+                icon={<BrainCircuit size={18} />}
+                delay={700}
+              />
+              
+              <SkillBar 
+                name="Database Design" 
+                percentage={90} 
+                color="bg-yellow-500" 
+                icon={<Database size={18} />}
+                delay={900}
+              />
+              
+              <SkillBar 
+                name="Web Sockets & Real-time Apps" 
+                percentage={78} 
+                color="bg-pink-500" 
+                icon={<Globe size={18} />}
+                delay={1100}
+              />
+              
+              <SkillBar 
+                name="DevOps & CI/CD" 
+                percentage={75} 
+                color="bg-teal-500" 
+                icon={<GitBranch size={18} />}
+                delay={1300}
+              />
+              
+              <SkillBar 
+                name="System Architecture" 
+                percentage={82} 
+                color="bg-orange-500" 
+                icon={<CodeXml size={18} />}
+                delay={1500}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;
