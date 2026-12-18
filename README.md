@@ -1,5 +1,7 @@
 # Rohan — AI Engineer Portfolio
 
+[View the live portfolio](https://rohanportfolio-xi.vercel.app/)
+
 Personal website for **Rohan** (`@octorohan`), AI Engineer graduating from IIT Kharagpur in 2027.
 
 ## Architecture
