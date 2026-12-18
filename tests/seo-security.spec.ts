@@ -62,8 +62,9 @@ test.describe('SEO, AI Crawler Visibility & Browser Security', () => {
     expect(robots).toContain('Allow: /');
     expect(robots).toContain('Sitemap: /sitemap.xml');
 
-    // Verify sitemap URLs are host-agnostic relative paths covering all primary routes
+    // Verify sitemap uses valid Sitemaps 0.9 namespace & host-agnostic relative paths covering all primary routes
     const sitemap = bodies['/sitemap.xml'];
+    expect(sitemap).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
     for (const path of ['<loc>/</loc>', '<loc>/projects</loc>', ...FEATURED_SLUGS.map((s) => `<loc>/work/${s}</loc>`)]) {
       expect(sitemap).toContain(path);
     }
@@ -143,9 +144,37 @@ test.describe('SEO, AI Crawler Visibility & Browser Security', () => {
         'summary_large_image'
       );
 
-      // Verify no inline onload event handler on Google Fonts link
+      // Verify no inline onload event handler on Google Fonts link & zero stale /favicon.ico link
       const inlineOnload = await page.locator('[onload]').count();
       expect(inlineOnload).toBe(0);
+      await expect(page.locator('link[href="/favicon.ico"]')).toHaveCount(0);
+      await expect(page.locator('link[rel="icon"][href="/favicon.svg"]')).toHaveCount(1);
+
+      // Verify direct static pre-rendered sub-routes return custom HTML without JS execution
+      for (const [route, expectedHeading, expectedLdType] of [
+        ['/projects', 'All Projects Archive', 'CollectionPage'],
+        ['/work/intent2motion', 'Intent2Motion', 'SoftwareSourceCode'],
+        ['/work/inferencehub', 'InferenceHub', 'SoftwareSourceCode'],
+        ['/work/irpa', 'Intelligent Research Paper Assistant', 'SoftwareSourceCode'],
+        ['/work/bilingual-slm', 'Efficient Bilingual Small Language Model', 'SoftwareSourceCode'],
+        ['/work/financial-analyst-mcp', 'AI Financial Analyst', 'SoftwareSourceCode'],
+      ] as const) {
+        const resp = await page.goto(`${route}/`, { waitUntil: 'domcontentloaded' });
+        expect(resp?.status(), `Direct static fetch ${route}/ must succeed`).toBe(200);
+        expect(await page.title()).toContain(expectedHeading);
+        const routeMain = await page.locator('#root main').innerText();
+        expect(routeMain).toContain(expectedHeading);
+        const ldRaw = await page.locator('script[type="application/ld+json"]').first().innerText();
+        const ld = JSON.parse(ldRaw) as { '@type'?: string };
+        expect(ld['@type']).toBe(expectedLdType);
+      }
+
+      // Verify static 404.html fallback page sets noindex, nofollow on both robots and googlebot
+      const nfResp = await page.goto('/404.html', { waitUntil: 'domcontentloaded' });
+      expect(nfResp?.status()).toBe(200);
+      expect(await page.title()).toContain('Page Not Found');
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+      await expect(page.locator('meta[name="googlebot"]')).toHaveAttribute('content', /noindex/);
     } finally {
       await context.close();
     }
@@ -163,6 +192,7 @@ test.describe('SEO, AI Crawler Visibility & Browser Security', () => {
     }> = [];
     const pageErrors: string[] = [];
     const consoleErrors: string[] = [];
+    const failedLocalResponses: string[] = [];
 
     await page.addInitScript(() => {
       (window as unknown as { __cspViolations: unknown[] }).__cspViolations = [];
@@ -181,6 +211,12 @@ test.describe('SEO, AI Crawler Visibility & Browser Security', () => {
         consoleErrors.push(msg.text());
       }
     });
+    page.on('response', (resp) => {
+      const url = resp.url();
+      if (url.startsWith('http://127.0.0.1:4185/') && resp.status() >= 400) {
+        failedLocalResponses.push(`${resp.status()} ${url}`);
+      }
+    });
 
     const flushCspViolations = async () => {
       const items = await page.evaluate(
@@ -194,6 +230,8 @@ test.describe('SEO, AI Crawler Visibility & Browser Security', () => {
         const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? '';
         const ogUrl = document.querySelector('meta[property="og:url"]')?.getAttribute('content') ?? '';
         const robots = document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '';
+        const googlebot =
+          document.querySelector('meta[name="googlebot"]')?.getAttribute('content') ?? '';
         const insecureSubresources: string[] = [];
         for (const el of document.querySelectorAll('script[src], link[href], img[src], iframe[src]')) {
           const val = el.getAttribute('src') ?? el.getAttribute('href') ?? '';
@@ -213,6 +251,7 @@ test.describe('SEO, AI Crawler Visibility & Browser Security', () => {
           canonical,
           ogUrl,
           robots,
+          googlebot,
           origin: window.location.origin,
           headHtml: document.head.innerHTML.toLowerCase(),
           insecureSubresources,
@@ -229,9 +268,13 @@ test.describe('SEO, AI Crawler Visibility & Browser Security', () => {
       if (shouldIndex) {
         expect(info.robots).toContain('index');
         expect(info.robots).not.toContain('noindex');
+        expect(info.googlebot).toContain('index');
+        expect(info.googlebot).not.toContain('noindex');
       } else {
         expect(info.robots).toContain('noindex');
         expect(info.robots).toContain('nofollow');
+        expect(info.googlebot).toContain('noindex');
+        expect(info.googlebot).toContain('nofollow');
       }
       return info.title;
     };
@@ -267,23 +310,34 @@ test.describe('SEO, AI Crawler Visibility & Browser Security', () => {
     expect(archiveTitle).toContain('All Projects Archive');
     await flushCspViolations();
 
-    // 3. Case studies
+    // 3. All 5 Case Studies (including lazy GatewaySimulator & Recharts SlmAblationChart)
     for (const [slug, expectedTitle] of [
+      ['intent2motion', 'Intent2Motion'],
       ['inferencehub', 'InferenceHub'],
       ['irpa', 'Intelligent Research Paper Assistant'],
+      ['bilingual-slm', 'Efficient Bilingual Small Language Model'],
+      ['financial-analyst-mcp', 'AI Financial Analyst'],
     ] as const) {
       await page.goto(`/work/${slug}`, { waitUntil: 'networkidle' });
-      await page.waitForTimeout(250);
+      await page.waitForTimeout(300);
       const csTitle = await assertRouteHeadIntegrity(`/work/${slug}`, true);
       expect(csTitle).toContain(expectedTitle);
       expect(csTitle).toContain('Rohan Datusalia');
       const dynamicLd = await page.locator('#route-structured-data').textContent();
       expect(dynamicLd).toBeTruthy();
       expect(() => JSON.parse(dynamicLd!)).not.toThrow();
+      if (slug === 'bilingual-slm') {
+        await expect(page.locator('svg.recharts-surface')).toBeVisible();
+      }
       await flushCspViolations();
     }
 
-    // 4. 404 route sets noindex, nofollow
+    // 4. Unknown case study & 404 route set noindex, nofollow on both robots & googlebot
+    await page.goto('/work/does-not-exist', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(200);
+    expect(await assertRouteHeadIntegrity('/work/does-not-exist', false)).toContain('Case Study Not Found');
+    await flushCspViolations();
+
     await page.goto('/nonexistent-test-route', { waitUntil: 'networkidle' });
     await page.waitForTimeout(200);
     const notFoundTitle = await assertRouteHeadIntegrity('/nonexistent-test-route', false);
@@ -293,5 +347,6 @@ test.describe('SEO, AI Crawler Visibility & Browser Security', () => {
     expect(cspViolations, 'Expected zero CSP violations across all routes').toEqual([]);
     expect(pageErrors, 'Expected zero uncaught page errors').toEqual([]);
     expect(consoleErrors, 'Expected zero console errors across all routes').toEqual([]);
+    expect(failedLocalResponses, 'Expected zero 4xx/5xx local asset/route responses').toEqual([]);
   });
 });

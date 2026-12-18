@@ -43,15 +43,14 @@ export function applyRouteSeo(opts: PageSeoOptions): () => void {
   const origin = window.location.origin;
   const canonicalUrl = `${origin}${opts.path.startsWith('/') ? opts.path : `/${opts.path}`}`;
 
+  const robotsDirective = opts.noindex
+    ? 'noindex, nofollow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
   document.title = opts.title;
   upsertMeta('meta[name="description"]', { name: 'description' }, opts.description);
-  upsertMeta(
-    'meta[name="robots"]',
-    { name: 'robots' },
-    opts.noindex
-      ? 'noindex, nofollow'
-      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-  );
+  upsertMeta('meta[name="robots"]', { name: 'robots' }, robotsDirective);
+  upsertMeta('meta[name="googlebot"]', { name: 'googlebot' }, robotsDirective);
   upsertMeta('meta[property="og:type"]', { property: 'og:type' }, opts.type ?? 'website');
   upsertMeta('meta[property="og:title"]', { property: 'og:title' }, opts.title);
   upsertMeta('meta[property="og:description"]', { property: 'og:description' }, opts.description);
@@ -83,13 +82,12 @@ export function applyRouteSeo(opts: PageSeoOptions): () => void {
     const currentLd = document.getElementById(ROUTE_LD_ID);
     if (currentLd) currentLd.remove();
     const homeUrl = `${window.location.origin}/`;
+    const defaultRobots =
+      'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     document.title = DEFAULT_SEO.title;
     upsertMeta('meta[name="description"]', { name: 'description' }, DEFAULT_SEO.description);
-    upsertMeta(
-      'meta[name="robots"]',
-      { name: 'robots' },
-      'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-    );
+    upsertMeta('meta[name="robots"]', { name: 'robots' }, defaultRobots);
+    upsertMeta('meta[name="googlebot"]', { name: 'googlebot' }, defaultRobots);
     upsertMeta('meta[property="og:type"]', { property: 'og:type' }, 'website');
     upsertMeta('meta[property="og:title"]', { property: 'og:title' }, DEFAULT_SEO.title);
     upsertMeta(
