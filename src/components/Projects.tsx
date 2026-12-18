@@ -9,8 +9,8 @@ const projects = [
     description: 'An ultra-low latency stranger chat application built for students to connect with peers anonymously. Features include real-time messaging, user matching algorithms, and end-to-end encryption.',
     image: 'https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&q=80&w=2670&ixlib=rb-4.0.3',
     technologies: ['React', 'Node.js', 'WebSockets', 'Redis', 'MongoDB'],
-    liveUrl: '#',
-    githubUrl: '#'
+    liveUrl: 'https://kgpeers.netlify.app/',
+    githubUrl: 'https://github.com/octorohan/kgpeers'
   },
   {
     id: 2,
@@ -18,17 +18,8 @@ const projects = [
     description: 'A scalable marketplace platform for campus students to buy, sell, and trade items. Includes features like real-time notifications, secure payment integration, and an intelligent recommendation system.',
     image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&q=80&w=2669&ixlib=rb-4.0.3',
     technologies: ['Next.js', 'Express', 'PostgreSQL', 'Redux', 'AWS S3'],
-    liveUrl: '#',
-    githubUrl: '#'
-  },
-  {
-    id: 3,
-    title: 'Chemical Engineering Learning Website',
-    description: 'An interactive educational platform with visualization tools, simulation graphs, and learning resources for chemical engineering students. Includes complex formula calculations and dynamic charting.',
-    image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=2670&ixlib=rb-4.0.3',
-    technologies: ['Vue.js', 'D3.js', 'Python', 'Flask', 'NumPy'],
-    liveUrl: '#',
-    githubUrl: '#'
+    liveUrl: 'https://kgp-bazzar.vercel.app/',
+    githubUrl: 'https://github.com/octorohan/kgp-bazzar'
   }
 ];
 
@@ -45,11 +36,11 @@ const Projects: React.FC = () => {
           <div className="w-20 h-1 bg-primary mx-auto rounded-full mb-6"></div>
           <p className="text-gray-400 max-w-2xl mx-auto">
             A showcase of my recent work, highlighting my technical skills 
-            and ability to build complex, user-focused applications.
+            and ability to build user-focused applications.
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
             <ProjectCard
               key={project.id}

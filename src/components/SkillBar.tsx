@@ -9,6 +9,7 @@ interface SkillBarProps {
   icon?: React.ReactNode;
   className?: string;
   delay?: number;
+  note?: string;
 }
 
 const SkillBar: React.FC<SkillBarProps> = ({
@@ -17,7 +18,8 @@ const SkillBar: React.FC<SkillBarProps> = ({
   color = 'bg-primary',
   icon,
   className,
-  delay = 0
+  delay = 0,
+  note
 }) => {
   const [width, setWidth] = useState(0);
   
@@ -35,6 +37,9 @@ const SkillBar: React.FC<SkillBarProps> = ({
         <div className="flex items-center gap-2">
           {icon && <span className="text-gray-400">{icon}</span>}
           <span className="font-medium">{name}</span>
+          {note && (
+            <span className="text-xs px-2 py-0.5 bg-primary/20 text-primary rounded-full ml-2">{note}</span>
+          )}
         </div>
         <span className="text-sm text-gray-400">{percentage}%</span>
       </div>

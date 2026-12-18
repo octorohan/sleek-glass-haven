@@ -2,17 +2,19 @@
 import React, { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
+import { Badge } from '@/components/ui/badge';
 import { BrainCircuit, Code, Database, GitBranch, Globe, LayoutGrid, Server } from 'lucide-react';
 
 interface SkillCategoryProps {
   title: string;
-  skills: string[];
+  skills: Array<{name: string, learning?: boolean}>;
   className?: string;
   style?: React.CSSProperties;
   icon?: React.ReactNode;
+  isLearning?: boolean;
 }
 
-const SkillCategory: React.FC<SkillCategoryProps> = ({ title, skills, className, style, icon }) => {
+const SkillCategory: React.FC<SkillCategoryProps> = ({ title, skills, className, style, icon, isLearning = false }) => {
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
   
   return (
@@ -30,6 +32,9 @@ const SkillCategory: React.FC<SkillCategoryProps> = ({ title, skills, className,
       <div className="flex items-center mb-4 gap-2">
         {icon && <span className="text-primary/70">{icon}</span>}
         <h3 className="text-xl font-semibold">{title}</h3>
+        {isLearning && (
+          <Badge variant="secondary" className="text-xs ml-2">Learning</Badge>
+        )}
       </div>
       
       <div className="flex flex-wrap gap-3">
@@ -38,51 +43,73 @@ const SkillCategory: React.FC<SkillCategoryProps> = ({ title, skills, className,
             key={index} 
             className={cn(
               "px-3 py-1.5 bg-white/5 rounded-full text-sm transition-all duration-300",
-              hoveredSkill === skill ? "bg-primary/20 shadow-lg shadow-primary/10 -translate-y-1" : "hover:bg-white/10 hover:-translate-y-1"
+              hoveredSkill === skill.name ? "bg-primary/20 shadow-lg shadow-primary/10 -translate-y-1" : "hover:bg-white/10 hover:-translate-y-1"
             )}
             whileHover={{ 
               scale: 1.05,
               transition: { duration: 0.2 }
             }}
-            onMouseEnter={() => setHoveredSkill(skill)}
+            onMouseEnter={() => setHoveredSkill(skill.name)}
             onMouseLeave={() => setHoveredSkill(null)}
             // Staggered animation for each skill tag
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.05 }}
           >
-            {skill}
+            {skill.name}
+            {skill.learning && (
+              <span className="ml-1 text-xs text-primary">*</span>
+            )}
           </motion.span>
         ))}
       </div>
+      
+      {isLearning && (
+        <div className="mt-4 text-xs text-gray-400">
+          * Currently learning and improving
+        </div>
+      )}
     </motion.div>
   );
 };
 
 const Skills: React.FC = () => {
   const frontendSkills = [
-    'React', 'Next.js', 'TypeScript', 'Redux', 'HTML5', 'CSS3', 'Tailwind CSS', 
-    'React Query', 'Framer Motion', 'D3.js', 'WebSockets', 'Responsive Design'
+    {name: 'React'}, 
+    {name: 'Next.js'}, 
+    {name: 'TypeScript'}, 
+    {name: 'HTML5'}, 
+    {name: 'CSS3'}, 
+    {name: 'Tailwind CSS'}, 
+    {name: 'React Query'}, 
+    {name: 'Framer Motion'}, 
+    {name: 'Responsive Design'}
   ];
   
   const backendSkills = [
-    'Node.js', 'Express', 'Django', 'Flask', 'GraphQL', 'REST APIs', 
-    'Firebase', 'WebSockets', 'Microservices', 'Authentication'
+    {name: 'Node.js', learning: true}, 
+    {name: 'Express', learning: true}, 
+    {name: 'REST APIs', learning: true}, 
+    {name: 'Authentication', learning: true}
   ];
   
   const databaseSkills = [
-    'MongoDB', 'PostgreSQL', 'MySQL', 'Redis', 'Firebase', 'Prisma', 
-    'SQL', 'NoSQL', 'Data Modeling'
+    {name: 'MongoDB', learning: true}, 
+    {name: 'Firebase', learning: true}, 
+    {name: 'SQL', learning: true}
   ];
   
   const aiMlSkills = [
-    'TensorFlow', 'PyTorch', 'Scikit-learn', 'NLP', 'Computer Vision', 
-    'Data Preprocessing', 'Model Deployment', 'OpenAI API', 'LangChain'
+    {name: 'OpenAI API', learning: true}, 
+    {name: 'LangChain', learning: true}, 
+    {name: 'Basic ML Concepts', learning: true}
   ];
   
   const devOpsSkills = [
-    'Docker', 'Git', 'CI/CD', 'AWS', 'Heroku', 'Vercel', 'Netlify', 
-    'Linux', 'Shell Scripting'
+    {name: 'Git'}, 
+    {name: 'GitHub'}, 
+    {name: 'Vercel', learning: true}, 
+    {name: 'Netlify', learning: true}
   ];
   
   return (
@@ -102,8 +129,8 @@ const Skills: React.FC = () => {
           <h2 className="heading-lg mb-4">Skills & Technologies</h2>
           <div className="w-20 h-1 bg-primary mx-auto rounded-full mb-6"></div>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            A comprehensive breakdown of my technical skillset, accumulated through 
-            academic research, personal projects, and hands-on experience.
+            A breakdown of my technical skillset, with a focus on frontend development
+            and an eagerness to learn more about backend and other technologies.
           </p>
         </motion.div>
         
@@ -122,6 +149,7 @@ const Skills: React.FC = () => {
             className="group"
             style={{ animationDelay: '400ms' }}
             icon={<Server size={22} />}
+            isLearning={true}
           />
           
           <SkillCategory 
@@ -130,6 +158,7 @@ const Skills: React.FC = () => {
             className="group"
             style={{ animationDelay: '600ms' }}
             icon={<Database size={22} />}
+            isLearning={true}
           />
           
           <SkillCategory 
@@ -138,6 +167,7 @@ const Skills: React.FC = () => {
             className="group"
             style={{ animationDelay: '800ms' }}
             icon={<BrainCircuit size={22} />}
+            isLearning={true}
           />
           
           <SkillCategory 
@@ -146,6 +176,7 @@ const Skills: React.FC = () => {
             className="group"
             style={{ animationDelay: '1000ms' }}
             icon={<GitBranch size={22} />}
+            isLearning={true}
           />
         </div>
       </div>

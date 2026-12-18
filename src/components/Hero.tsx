@@ -49,22 +49,19 @@ const Hero: React.FC = () => {
             
             <div className="overflow-hidden mb-6">
               <p className="text-lg text-gray-300 animate-fade-in-up" style={{ animationDelay: '800ms' }}>
-                Full-Stack Developer | AI & Web Enthusiast | Problem Solver
+                Frontend Developer | Web Enthusiast | Problem Solver
               </p>
             </div>
             
             <div className="space-y-8 animate-fade-in-up" style={{ animationDelay: '1000ms' }}>
               <p className="text-gray-400 max-w-xl">
                 I craft elegant solutions for complex problems, with a focus on performance, 
-                user experience, and cutting-edge technologies.
+                user experience, and frontend technologies.
               </p>
               
               <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
                 <Button onClick={scrollToProjects} withIcon>
                   View My Projects <ArrowDown size={18} />
-                </Button>
-                <Button variant="outline" withIcon>
-                  Download Resume <FileDown size={18} />
                 </Button>
               </div>
             </div>
@@ -79,8 +76,8 @@ const Hero: React.FC = () => {
               
               <div className="absolute inset-0 transition-opacity duration-500" style={{ opacity: showPhoto ? 1 : 0 }}>
                 <img 
-                  src="https://images.unsplash.com/photo-1596075780750-81249df16d19?auto=format&fit=crop&q=80&w=987&ixlib=rb-4.0.3"
-                  alt="Professional photo" 
+                  src="https://images.unsplash.com/photo-1649972904349-6e44c42644a7?auto=format&fit=crop&q=80&w=987&ixlib=rb-4.0.3"
+                  alt="Rohan's photo" 
                   className="w-full h-full object-cover"
                   loading="eager"
                 />
@@ -88,8 +85,8 @@ const Hero: React.FC = () => {
               
               <div className="absolute inset-0 transition-opacity duration-500" style={{ opacity: showPhoto ? 0 : 1 }}>
                 <img 
-                  src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&q=80&w=1000&ixlib=rb-4.0.3"
-                  alt="Avatar" 
+                  src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&q=80&w=1000&ixlib=rb-4.0.3"
+                  alt="Coding image" 
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />

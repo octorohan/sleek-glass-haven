@@ -7,7 +7,6 @@ import {
   Database, 
   GitBranch, 
   Globe,
-
   LayoutGrid, 
   Server 
 } from 'lucide-react';
@@ -26,8 +25,8 @@ const About: React.FC = () => {
           <h2 className="heading-lg mb-4">About Me</h2>
           <div className="w-20 h-1 bg-primary mx-auto rounded-full mb-6"></div>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            A passionate technologist with a keen interest in building scalable applications 
-            and exploring the frontiers of AI and machine learning.
+            A passionate frontend developer with a keen interest in building responsive web applications 
+            and continuously learning new technologies.
           </p>
         </div>
         
@@ -37,19 +36,20 @@ const About: React.FC = () => {
             
             <div className="space-y-4 text-gray-300">
               <p>
-                I'm a dedicated full-stack developer with a strong foundation in computer science 
-                principles and modern web technologies. As an IIT Kharagpur student, I've honed my 
-                skills in solving complex problems and building efficient, scalable solutions.
+                I'm a dedicated frontend developer with a strong foundation in modern web technologies. 
+                As an IIT Kharagpur student, I'm continuously honing my skills in solving complex problems 
+                and building efficient, user-friendly interfaces.
               </p>
               
               <p>
-                My passion lies at the intersection of innovative web development and artificial intelligence. 
-                I enjoy creating systems that not only function flawlessly but also provide exceptional user experiences.
+                My passion lies in creating responsive and interactive web applications. 
+                I enjoy working with React and modern CSS frameworks to build interfaces that
+                not only function well but also provide exceptional user experiences.
               </p>
               
               <p className="font-semibold text-white">
-                Looking to collaborate on challenging projects that push the boundaries of what's possible 
-                in the digital realm.
+                Looking to collaborate on challenging projects that will help me grow as a developer
+                and expand my skill set in the web development ecosystem.
               </p>
             </div>
           </div>
@@ -60,7 +60,7 @@ const About: React.FC = () => {
             <div className="space-y-6">
               <SkillBar 
                 name="Frontend Development" 
-                percentage={92} 
+                percentage={90} 
                 color="bg-blue-500" 
                 icon={<LayoutGrid size={18} />}
                 delay={300}
@@ -68,50 +68,56 @@ const About: React.FC = () => {
               
               <SkillBar 
                 name="Backend & API Development" 
-                percentage={88} 
+                percentage={40} 
                 color="bg-green-500" 
                 icon={<Server size={18} />}
                 delay={500}
+                note="Currently learning"
               />
               
               <SkillBar 
                 name="AI & Machine Learning" 
-                percentage={85} 
+                percentage={30} 
                 color="bg-purple-500" 
                 icon={<BrainCircuit size={18} />}
                 delay={700}
+                note="Beginner level"
               />
               
               <SkillBar 
                 name="Database Design" 
-                percentage={90} 
+                percentage={45} 
                 color="bg-yellow-500" 
                 icon={<Database size={18} />}
                 delay={900}
+                note="Currently learning"
               />
               
               <SkillBar 
                 name="Web Sockets & Real-time Apps" 
-                percentage={78} 
+                percentage={35} 
                 color="bg-pink-500" 
                 icon={<Globe size={18} />}
                 delay={1100}
+                note="Beginner level"
               />
               
               <SkillBar 
                 name="DevOps & CI/CD" 
-                percentage={75} 
+                percentage={25} 
                 color="bg-teal-500" 
                 icon={<GitBranch size={18} />}
                 delay={1300}
+                note="Currently exploring"
               />
               
               <SkillBar 
                 name="System Architecture" 
-                percentage={82} 
+                percentage={30} 
                 color="bg-orange-500" 
                 icon={<CodeXml size={18} />}
                 delay={1500}
+                note="Actively learning"
               />
             </div>
           </div>

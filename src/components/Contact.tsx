@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Github, Instagram, Linkedin, Mail, Twitter } from 'lucide-react';
+import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import Button from './Button';
 
 const ContactLink: React.FC<{
@@ -46,31 +46,25 @@ const Contact: React.FC = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <ContactLink 
-                href="mailto:hello@example.com" 
+                href="mailto:rohanofficialpurpose@gmail.com" 
                 icon={<Mail size={20} />} 
-                label="hello@example.com" 
+                label="rohanofficialpurpose@gmail.com" 
               />
               
               <ContactLink 
-                href="https://github.com/" 
+                href="https://github.com/octorohan" 
                 icon={<Github size={20} />} 
                 label="GitHub" 
               />
               
               <ContactLink 
-                href="https://linkedin.com/in/" 
+                href="https://linkedin.com/in/rohan-datusalia-553ba02a2" 
                 icon={<Linkedin size={20} />} 
                 label="LinkedIn" 
               />
               
               <ContactLink 
-                href="https://twitter.com/" 
-                icon={<Twitter size={20} />} 
-                label="Twitter" 
-              />
-              
-              <ContactLink 
-                href="https://instagram.com/" 
+                href="https://www.instagram.com/rohan_datusalia/" 
                 icon={<Instagram size={20} />} 
                 label="Instagram" 
               />
@@ -82,8 +76,8 @@ const Contact: React.FC = () => {
             
             <div className="text-center">
               <p className="text-gray-300 mb-6">
-                I specialize in building modern web applications, AI-powered solutions, 
-                and scalable systems. If you have a project in mind, I'd love to hear about it!
+                I specialize in building modern web applications with a focus on frontend development. 
+                If you have a project in mind that needs clean, user-friendly interfaces, I'd love to hear about it!
               </p>
               
               <Button withIcon className="mx-auto">
