@@ -22,9 +22,9 @@ const Index: React.FC = () => {
 
   useEffect(() => {
     return applyRouteSeo({
-      title: 'Rohan Datusalia — AI Engineer | Agentic Systems, ML Infrastructure & Robotics',
+      title: 'Rohan Datusalia — IIT Kharagpur (IIT KGP) AI Engineer',
       description:
-        "Rohan Datusalia — AI Engineer from IIT Kharagpur ('27), building agentic AI systems, LLM inference infrastructure, small language models, and ROS 2 robotics.",
+        'Rohan Datusalia is an AI Engineer and IIT Kharagpur (IIT KGP) student, graduating in 2027. Explore his AI projects, robotics work, GitHub, and LinkedIn.',
       path: '/',
       type: 'website',
     });

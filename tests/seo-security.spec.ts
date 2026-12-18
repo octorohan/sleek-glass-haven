@@ -62,11 +62,15 @@ test.describe('SEO, AI Crawler Visibility & Browser Security', () => {
     expect(robots).toContain('Allow: /');
     expect(robots).toContain('Sitemap: /sitemap.xml');
 
-    // Verify sitemap uses valid Sitemaps 0.9 namespace & host-agnostic relative paths covering all primary routes
+    // Verify sitemap uses valid Sitemaps 0.9 namespace & absolute URLs for all primary routes
     const sitemap = bodies['/sitemap.xml'];
     expect(sitemap).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
-    for (const path of ['<loc>/</loc>', '<loc>/projects</loc>', ...FEATURED_SLUGS.map((s) => `<loc>/work/${s}</loc>`)]) {
-      expect(sitemap).toContain(path);
+    for (const url of [
+      '<loc>https://rohanportfolio-xi.vercel.app/</loc>',
+      '<loc>https://rohanportfolio-xi.vercel.app/projects</loc>',
+      ...FEATURED_SLUGS.map((slug) => `<loc>https://rohanportfolio-xi.vercel.app/work/${slug}</loc>`),
+    ]) {
+      expect(sitemap).toContain(url);
     }
 
     // Verify llms.txt & llms-full.txt include core verified identity and repos
@@ -94,11 +98,13 @@ test.describe('SEO, AI Crawler Visibility & Browser Security', () => {
 
       const title = await page.title();
       expect(title).toContain('Rohan Datusalia');
+      expect(title).toContain('IIT Kharagpur (IIT KGP)');
 
       // Pre-rendered semantic fallback inside #root for bots that do not execute JS
       const mainText = await page.locator('#root main').innerText();
       for (const expected of [
         'Rohan Datusalia',
+        'IIT Kharagpur (IIT KGP)',
         'ChengshiLiHe',
         'Intent2Motion',
         'InferenceHub',
@@ -119,11 +125,20 @@ test.describe('SEO, AI Crawler Visibility & Browser Security', () => {
         .locator('script[type="application/ld+json"]')
         .allInnerTexts();
       expect(jsonLdScripts.length).toBeGreaterThanOrEqual(1);
-      const parsed = JSON.parse(jsonLdScripts[0]) as { '@graph'?: Array<{ '@type'?: string }> };
+      const parsed = JSON.parse(jsonLdScripts[0]) as {
+        '@graph'?: Array<{
+          '@type'?: string;
+          description?: string;
+          affiliation?: { alternateName?: string[] };
+        }>;
+      };
       expect(Array.isArray(parsed['@graph'])).toBe(true);
       const types = new Set(parsed['@graph']!.map((n) => n['@type']));
       expect(types.has('Person')).toBe(true);
       expect(types.has('ProfilePage')).toBe(true);
+      const person = parsed['@graph']!.find((item) => item['@type'] === 'Person');
+      expect(person?.description).toContain('IIT KGP');
+      expect(person?.affiliation?.alternateName).toContain('IIT KGP');
 
       // Verify Open Graph, Twitter, Referrer Policy, CSP meta, and llms.txt discovery link
       await expect(page.locator('link[rel="alternate"][type="text/plain"]')).toHaveAttribute(
@@ -135,6 +150,10 @@ test.describe('SEO, AI Crawler Visibility & Browser Security', () => {
         'strict-origin-when-cross-origin'
       );
       await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveCount(1);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        'https://rohanportfolio-xi.vercel.app/'
+      );
       await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
         'content',
         /Rohan Datusalia/

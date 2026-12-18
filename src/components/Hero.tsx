@@ -108,7 +108,8 @@ const Hero: React.FC = () => {
                 behind them.
               </p>
               <p data-hero-stagger className="text-sm text-muted-foreground">
-                IIT Kharagpur &apos;27 · Previously AI &amp; Robotics Intern in Shenzhen, China.
+                IIT Kharagpur (IIT KGP) &apos;27 · Previously AI &amp; Robotics Intern in Shenzhen,
+                China.
               </p>
             </div>
 

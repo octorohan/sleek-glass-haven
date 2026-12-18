@@ -1,6 +1,6 @@
 # Rohan Datusalia — AI Engineer Portfolio
 
-> Final-year undergraduate at IIT Kharagpur (graduating 2027; B.Tech Hons. Chemical Engineering, Minor in Computer Science and Engineering). Builds agentic AI workflows, LLM inference infrastructure, compact language models, and voice-driven ROS 2 robotics. Previously AI & Robotics Intern at ChengshiLiHe Inc. (Shenzhen, China; May–July 2026) with research supervision involving the University of Oulu, Finland.
+> Rohan Datusalia (also known as Rohan / octorohan) is an AI Engineer and final-year undergraduate at IIT Kharagpur, also known as IIT KGP (graduating 2027; B.Tech Hons. Chemical Engineering, Minor in Computer Science and Engineering). Builds agentic AI workflows, LLM inference infrastructure, compact language models, and voice-driven ROS 2 robotics. Previously AI & Robotics Intern at ChengshiLiHe Inc. (Shenzhen, China; May–July 2026) with research supervision involving the University of Oulu, Finland.
 
 - Role Focus: AI Engineer, Applied AI / Agentic AI Engineer, ML Infrastructure & LLM Systems Engineer, Machine Learning Engineer
 - Availability: Open to 2027 full-time roles (India & international) and selected freelance collaborations
