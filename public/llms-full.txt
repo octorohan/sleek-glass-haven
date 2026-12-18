@@ -1,0 +1,77 @@
+# Rohan Datusalia — Full Technical & Engineering Profile
+
+## Identity & Positioning
+- Name: Rohan Datusalia (GitHub: octorohan)
+- Education: Indian Institute of Technology (IIT) Kharagpur — B.Tech (Hons.) in Chemical Engineering with Minor in Computer Science and Engineering, Expected Graduation 2027
+- Positioning: AI Engineer specializing in Applied AI, Multi-Agent Systems, Retrieval-Augmented Generation (RAG), LLM Inference Infrastructure, Language Model Internals, and Voice-Driven Robotics
+- Target Roles: Full-time AI Engineer / Applied AI Engineer / LLM Systems Engineer / ML Engineer (2027, India & International) and selected technical freelance projects
+- Contact: rohanforprogramming@gmail.com | https://github.com/octorohan | https://www.linkedin.com/in/rohan-datusalia-553ba02a2 | /Rohan_Resume.pdf
+
+## Industry Experience
+### AI & Robotics Intern — ChengshiLiHe Inc. (Shenzhen, China)
+- Duration: May 2026 – July 2026
+- Research Collaboration: Supervision involving Prof. Shuai Li (University of Oulu, Finland) and Ameer Hamza Khan (Research Scientist, ChengshiLiHe Inc.)
+- Flagship System: **Intent2Motion** (https://github.com/octorohan/intent2Motion | Demo: https://youtu.be/Nq-7zlZv7U4)
+- Technical Architecture & Metrics:
+  - End-to-end voice/text-to-robot manipulation validated in ROS 2 Humble and Gazebo simulation (`robarm_sim`).
+  - Hybrid skill retrieval combining FAISS `IndexFlatIP` (`all-MiniLM-L6-v2`, 0.7 weight) and `BM25Okapi` (0.3 weight) across 6 skills (`wave`, `home`, `dance`, `pick`, `place`, `pick_and_place`) and 44 command variants.
+  - ConfidenceRouter splitting fast gestures (>= 0.60, >= 0.05 margin), semantic LLM task planning (local Qwen 2.5 3B via Ollama with Gemini fallback), and clarification dialogues.
+  - Multi-turn dialogue context, pronoun resolution ("Place it on the shelf"), WorldModel object/region grounding, PlanValidator holding-conflict checks, and 8 handled failure modes verified across 21 test scripts.
+
+## Flagship Systems & Benchmarks
+
+### 1. InferenceHub — Scalable LLM API Gateway
+- Case Study: /work/inferencehub | GitHub: https://github.com/octorohan/InferenceHub
+- Stack: Python, FastAPI, Nginx, Redis, Lua, Docker Compose, Prometheus, Pydantic, pytest
+- Engineering Summary:
+  - 8-container topology: Nginx proxy, 2 stateless FastAPI replicas, Redis shared state, and 4 simulator backends across 3 tiers (`small-1`, `small-2`, `local`, `large`).
+  - 6-signal prompt complexity scorer mapped to 4 routing policies via min-max normalized latency and cost.
+  - Single 8,000ms Deadline budget reserving 1 of 3 attempts for cross-tier fallback, plus per-instance 5-failure circuit breakers, atomic Redis Lua token-bucket rate limits (degrading open if Redis fails), tenant-scoped SSE/JSON cache, and 18+ Prometheus metrics.
+  - Verification: 165 automated tests (71 unit, 74 component, 20 container integration tests). Backends are parameterized simulators for reproducible chaos engineering.
+
+### 2. Intelligent Research Paper Assistant
+- Case Study: /work/irpa | GitHub: https://github.com/octorohan/Intelligent-Research-Paper-Assistant | Live EC2 Endpoint (HTTP): http://13.61.235.217:8501/
+- Stack: Python, LangGraph, LangChain, Qdrant, FastEmbed/Gemini Embeddings, Tavily, DeepEval, Pydantic, SQLite, Streamlit, Docker, AWS EC2
+- Engineering Summary:
+  - 7-node cyclical LangGraph workflow routing user questions across grounded document retrieval, direct answers, and Tavily claim verification against newer literature.
+  - Ingests PDF, Markdown, TXT, web URLs, and arXiv IDs with blake2b disk-cached 768-dim vectors in session-isolated Qdrant collections and SQLite checkpoint persistence.
+  - Pydantic-validated passage relevance grading triggers automated query rewriting (capped at 3 retrieval attempts).
+  - DeepEval Results (10 examples): 1.000 contextual recall, 0.991 answer relevancy, 0.981 faithfulness, 0.978 contextual precision (0.576 contextual relevancy).
+
+### 3. Efficient Bilingual Small Language Model
+- Case Study: /work/bilingual-slm | GitHub: https://github.com/octorohan/Efficient-Multilingual-SLM
+- Stack: Python, PyTorch, SentencePiece Unigram, RoPE, RMSNorm, SwiGLU, Newton-Schulz Muon
+- Engineering Summary:
+  - Trained English–Hindi GPT on CPU under a 2,000-step compute budget and <2M parameter limit (1,827,968 parameters).
+  - Custom 8,192-piece SentencePiece Unigram tokenizer (`tok_v8192`) with `byte_fallback=True` and identity normalization preserving lossless Devanagari + UTF-8 encoding (~4.6 bytes/token).
+  - Ablations recorded transparently in `RUNLOG.md`: Byte+Adam baseline (2.3718 bpb) -> +Unigram (1.9326 bpb) -> +RoPE/RMSNorm/SwiGLU/Muon (1.7210 bpb) -> Plain Adam at 3e-3 LR (`1.7067 bpb`, a **28.04% reduction** in bits per byte).
+
+### 4. AI Financial Analyst (MCP & Multi-Agent)
+- Case Study: /work/financial-analyst-mcp | GitHub: https://github.com/octorohan/financial-analyst-mcp
+- Stack: Python, Model Context Protocol (FastMCP), FastAPI, Pydantic, yfinance, pandas, NumPy, Matplotlib
+- Engineering Summary:
+  - Separates natural-language Planner/Critic intent parsing from 4 typed deterministic FastMCP stdio tools (`fetch_stock_data`, `calculate_returns`, `compute_comparison`, `plot_comparison`) so no LLM performs financial arithmetic.
+  - Persistent lock-serialized `MCPClient` cut measured tool subprocess startup overhead from 3.9s to 2.3ms (99.94%).
+  - Evaluated across 23 graded prompts (96.0% field-level accuracy) and 98 unit/integration/contract tests.
+
+## Additional Archive Repositories (/projects)
+- **GeoZoom** (`https://github.com/octorohan/geozoom`): Conditional GAN (Residual U-Net + PatchGAN) for Sentinel-2 -> NAIP satellite super-resolution with NDVI loss and ONNX export.
+- **LegacySys** (`https://github.com/octorohan/legacysys`): CodeBERT + FAISS HNSW semantic search assistant for COBOL/JCL mainframe codebases.
+- **PromoLens** (`https://github.com/octorohan/kuku_assignment`): TPM-paced LLM screenplay segmentation pipeline extracting continuous 20–60s clips.
+- **HTL Bio-Oil Yield Prediction** (`https://github.com/octorohan/HTL_BioOil_Prediction`): Regression + SHAP/PDP benchmark across 2,284 hydrothermal liquefaction samples (XGBoost Test R² = 0.8689, MAE 4.2589).
+- **Perovskite Photocatalysis ML** (`https://github.com/octorohan/perovskite_photocatalysis`): Chemical unit harmonization, rule-constrained imputation, and SHAP ablation for CO₂ reduction catalysis.
+- **Echo** (`https://github.com/octorohan/echo`): TypeScript monorepo for E2E DTLS-SRTP WebRTC video chat with WebSocket signaling and Redis matching.
+- **QuantStorm** (`https://github.com/octorohan/Quantstorm`): Leak-free PyTorch LSTM realized volatility forecaster on 1-minute OHLC bars.
+- **Configurable Workflow Engine** (`https://github.com/octorohan/Configurable-Workflow-Engine`): .NET 8 REST API enforcing explicit state-machine rules.
+- **SQL LangChain CLI Agent** (`https://github.com/octorohan/sql-langchain-event`): Natural-language-to-SQLite query agent built with LangChain and Gemini.
+- **E-Commerce Marketing Mix Modeling** (IIT Kharagpur General Championship, 2025): Michaelis–Menten saturation + LP budget optimization (mean R² = 0.82).
+- **Customer Sentiment & Insights Pipeline** (Kshitij AI Hackathon, 2025): TensorFlow DistilBERT + Llama 3.3 70B batch insights across 5,000+ reviews.
+
+## Core Tools & Technologies
+- AI & ML: Python, PyTorch, Hugging Face, LangGraph, Qdrant, FAISS, LangChain, Scikit-learn
+- Backend & Infrastructure: FastAPI, SQLite, Redis, Docker, AWS, Nginx, Pydantic, Prometheus
+- Robotics & Development: ROS 2, Gazebo, Git, C++, Linux, TypeScript, Whisper, OpenCV
+
+## Selected Recognition
+- Third place — Open IIT Data Analytics (IIT Kharagpur)
+- Three consecutive years of filmmaking podium finishes, including scriptwriting recognition

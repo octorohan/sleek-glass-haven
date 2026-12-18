@@ -1,104 +1,122 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SITE_CONFIG } from '@/data/portfolio';
 
-import React from 'react';
-import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
-import Button from './Button';
-import { useToast } from '@/hooks/use-toast';
-
-const ContactLink: React.FC<{
-  href: string;
-  icon: React.ReactNode;
-  label: string;
-}> = ({ href, icon, label }) => {
-  return (
-    <a 
-      href={href} 
-      target="_blank" 
-      rel="noopener noreferrer"
-      className="flex items-center gap-3 p-4 glass-card hover:bg-white/10 transition-all duration-300"
-    >
-      <span className="text-gray-400">
-        {icon}
-      </span>
-      <span className="font-medium">{label}</span>
-    </a>
-  );
-};
+gsap.registerPlugin(ScrollTrigger);
 
 const Contact: React.FC = () => {
-  const { toast } = useToast();
-  
-  const handleContactClick = () => {
-    // Open email client
-    window.location.href = "mailto:rohanofficialpurpose@gmail.com?subject=Let's%20Discuss%20a%20Project&body=Hi%20Rohan,%0A%0AI'd%20like%20to%20discuss%20a%20project%20with%20you.%0A%0ABest%20regards,";
-    
-    // Show toast notification
-    toast({
-      title: "Email Client Opened",
-      description: "Sending an email to rohanofficialpurpose@gmail.com",
-      duration: 3000,
-    });
+  const [copied, setCopied] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('[data-contact-stagger]', {
+        y: 16,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.07,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 84%',
+          once: true,
+        },
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_CONFIG.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${SITE_CONFIG.email}`;
+    }
   };
-  
+
   return (
-    <section id="contact" className="py-24 relative overflow-hidden">
-      {/* Gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-background/95 -z-10"></div>
-      <div className="absolute inset-0 opacity-[0.03] bg-noise mix-blend-overlay -z-10"></div>
-      
-      <div className="section-container">
-        <div className="text-center mb-16">
-          <h2 className="heading-lg mb-4">Get In Touch</h2>
-          <div className="w-20 h-1 bg-primary mx-auto rounded-full mb-6"></div>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            I'm currently available for freelance projects, collaborations, and job opportunities.
-            Feel free to reach out if you'd like to work together!
+    <section id="contact" ref={sectionRef} className="py-12 sm:py-16 hairline-rule">
+      <div className="editorial-container">
+        <div className="max-w-2xl space-y-6">
+          <h2 data-contact-stagger className="section-heading font-semibold text-foreground">
+            Have something interesting to build?
+          </h2>
+
+          <p data-contact-stagger className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+            I&apos;m open to full-time AI engineering roles starting in 2027 and selected freelance
+            projects.
           </p>
-        </div>
-        
-        <div className="max-w-3xl mx-auto">
-          <div className="glass p-8 rounded-2xl mb-12">
-            <h3 className="heading-md mb-6 text-center">Contact Information</h3>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <ContactLink 
-                href="mailto:rohanofficialpurpose@gmail.com" 
-                icon={<Mail size={20} />} 
-                label="rohanofficialpurpose@gmail.com" 
-              />
-              
-              <ContactLink 
-                href="https://github.com/octorohan" 
-                icon={<Github size={20} />} 
-                label="GitHub" 
-              />
-              
-              <ContactLink 
-                href="https://linkedin.com/in/rohan-datusalia-553ba02a2" 
-                icon={<Linkedin size={20} />} 
-                label="LinkedIn" 
-              />
-              
-              <ContactLink 
-                href="https://www.instagram.com/rohan_datusalia/" 
-                icon={<Instagram size={20} />} 
-                label="Instagram" 
-              />
-            </div>
+
+          <p data-contact-stagger className="font-mono text-xs sm:text-sm text-muted-foreground">
+            AI prototypes · Document intelligence · Workflow automation · LLM APIs
+          </p>
+
+          <div data-contact-stagger className="flex flex-wrap items-center gap-3.5 pt-2">
+            <a
+              href={`mailto:${SITE_CONFIG.email}?subject=AI%20Engineering%20Opportunity%20%E2%80%94%20Rohan`}
+              className="group inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:opacity-95 active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Hire me
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </a>
+
+            <a
+              href={`mailto:${SITE_CONFIG.email}?subject=Project%20Enquiry%20%E2%80%94%20AI%20Engineering`}
+              className="group inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-border bg-card/70 text-foreground text-sm font-medium hover:border-primary/60 hover:text-primary active:scale-[0.98] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Discuss a project
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopy}
+              title="Copy email address"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border bg-card/70 text-sm font-mono text-foreground hover:border-primary/60 active:scale-[0.98] transition-all"
+            >
+              {copied ? (
+                <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+              ) : (
+                <Copy className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+              )}
+              <span>{copied ? 'Email copied' : SITE_CONFIG.email}</span>
+            </button>
           </div>
-          
-          <div className="glass p-8 rounded-2xl">
-            <h3 className="heading-md mb-6 text-center">Looking for a developer?</h3>
-            
-            <div className="text-center">
-              <p className="text-gray-300 mb-6">
-                I specialize in building modern web applications with a focus on frontend development. 
-                If you have a project in mind that needs clean, user-friendly interfaces, I'd love to hear about it!
-              </p>
-              
-              <Button onClick={handleContactClick} withIcon className="mx-auto">
-                <Mail size={18} /> Let's Discuss
-              </Button>
-            </div>
+
+          <div className="flex flex-wrap items-center gap-6 pt-3 text-sm text-muted-foreground">
+            <a
+              href={SITE_CONFIG.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+            >
+              GitHub <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={SITE_CONFIG.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+            >
+              LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={SITE_CONFIG.resumePath}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+            >
+              Resume <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
       </div>

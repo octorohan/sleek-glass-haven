@@ -1,18 +1,260 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sleek-glass-haven</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://i.ytimg.com; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+
+    <title>Rohan Datusalia — AI Engineer | Agentic Systems, ML Infrastructure &amp; Robotics</title>
+    <meta
+      name="description"
+      content="Rohan Datusalia (IIT Kharagpur '27) — AI Engineer building agentic AI systems, LLM inference infrastructure, compact language models, and ROS 2 robotics."
+    />
+    <meta
+      name="keywords"
+      content="Rohan Datusalia, Rohan IIT Kharagpur, octorohan, AI Engineer, Applied AI Engineer, Agentic AI, ML Infrastructure, LLM Gateway, InferenceHub, Intent2Motion, LangGraph, Model Context Protocol, ROS 2, PyTorch, FastAPI"
+    />
+    <meta name="author" content="Rohan Datusalia" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#0B0D10" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rohan Datusalia — AI Engineer" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:title"
+      content="Rohan Datusalia — AI Engineer | Applied AI, ML Infrastructure &amp; Robotics"
+    />
+    <meta
+      property="og:description"
+      content="I build AI systems that act. IIT Kharagpur '27 · Previously AI & Robotics Intern in Shenzhen, China."
+    />
     <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Rohan Datusalia — AI Engineer Portfolio Preview"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@octorohan" />
+    <meta
+      name="twitter:title"
+      content="Rohan Datusalia — AI Engineer | Applied AI, ML Infrastructure &amp; Robotics"
+    />
+    <meta
+      name="twitter:description"
+      content="Language models, agentic RAG systems, scalable LLM gateways, and robotic manipulation."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="alternate" type="text/plain" title="LLM Profile (llms.txt)" href="/llms.txt" />
+
+    <!-- Fonts: Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data for Search Engines & AI Retrieval -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "#rohan-datusalia",
+            "name": "Rohan Datusalia",
+            "alternateName": ["Rohan", "octorohan"],
+            "jobTitle": "AI Engineer",
+            "description": "AI Engineer graduating from IIT Kharagpur in 2027, building agentic AI systems, LLM inference infrastructure, small language models, and voice-driven ROS 2 robotics.",
+            "email": "mailto:rohanforprogramming@gmail.com",
+            "image": "/images/rohan-portrait.webp",
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "Indian Institute of Technology Kharagpur"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Indian Institute of Technology Kharagpur"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "ChengshiLiHe Inc. (AI & Robotics Intern, May–Jul 2026)"
+            },
+            "knowsAbout": [
+              "Artificial Intelligence",
+              "Generative AI",
+              "Multi-Agent Systems",
+              "Retrieval-Augmented Generation",
+              "Model Context Protocol",
+              "LLM Inference Infrastructure",
+              "Small Language Models",
+              "FastAPI",
+              "LangGraph",
+              "PyTorch",
+              "ROS 2",
+              "Gazebo"
+            ],
+            "sameAs": [
+              "https://github.com/octorohan",
+              "https://www.linkedin.com/in/rohan-datusalia-553ba02a2"
+            ]
+          },
+          {
+            "@type": "ProfilePage",
+            "name": "Rohan Datusalia — AI Engineer Portfolio",
+            "mainEntity": { "@id": "#rohan-datusalia" },
+            "hasPart": [
+              {
+                "@type": "SoftwareSourceCode",
+                "name": "Intent2Motion",
+                "description": "Voice-to-robot manipulation control system integrating FAISS + BM25 hybrid retrieval, Qwen 2.5 3B + Gemini planning, validation, and ROS 2 / Gazebo execution.",
+                "programmingLanguage": "Python",
+                "codeRepository": "https://github.com/octorohan/intent2Motion",
+                "url": "/work/intent2motion"
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "name": "InferenceHub",
+                "description": "Eight-container distributed LLM API gateway with Nginx load balancing, atomic Redis Lua rate limits and caching, deadline-aware cross-tier routing, circuit breakers, and 165 automated tests.",
+                "programmingLanguage": "Python",
+                "codeRepository": "https://github.com/octorohan/InferenceHub",
+                "url": "/work/inferencehub"
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "name": "Intelligent Research Paper Assistant",
+                "description": "Seven-node cyclical LangGraph agentic RAG assistant with Qdrant vector storage, Tavily claim verification, SQLite persistence, and 0.981 DeepEval faithfulness.",
+                "programmingLanguage": "Python",
+                "codeRepository": "https://github.com/octorohan/Intelligent-Research-Paper-Assistant",
+                "url": "/work/irpa"
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "name": "Efficient Bilingual Small Language Model",
+                "description": "CPU-trained 1.83M-parameter English-Hindi GPT using SentencePiece Unigram (8,192 vocab), RoPE, RMSNorm, and SwiGLU reaching 1.7067 bpb (-28.04% vs baseline).",
+                "programmingLanguage": "Python",
+                "codeRepository": "https://github.com/octorohan/Efficient-Multilingual-SLM",
+                "url": "/work/bilingual-slm"
+              },
+              {
+                "@type": "SoftwareSourceCode",
+                "name": "AI Financial Analyst (MCP)",
+                "description": "Model Context Protocol multi-agent analyst pairing structured Pydantic intent extraction with deterministic pandas/NumPy financial tools and 98 automated tests.",
+                "programmingLanguage": "Python",
+                "codeRepository": "https://github.com/octorohan/financial-analyst-mcp",
+                "url": "/work/financial-analyst-mcp"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body>
-    <div id="root"></div>
-    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
+    <div id="root">
+      <header>
+        <nav aria-label="Primary links">
+          <a href="/">Rohan Datusalia</a>
+          <a href="/#experience">Professional Experience</a>
+          <a href="/#projects">Projects</a>
+          <a href="/projects">All Projects</a>
+          <a href="/Rohan_Resume.pdf">Resume</a>
+          <a href="https://github.com/octorohan">GitHub</a>
+          <a href="https://www.linkedin.com/in/rohan-datusalia-553ba02a2">LinkedIn</a>
+        </nav>
+      </header>
+      <main>
+        <section>
+          <h1>Rohan Datusalia — AI Engineer</h1>
+          <p>
+            I build AI systems that act. Final-year undergraduate at IIT Kharagpur (graduating
+            2027, B.Tech Hons. Chemical Engineering with a Computer Science and Engineering minor),
+            open to 2027 full-time AI engineering roles and selected freelance projects.
+          </p>
+        </section>
+        <section>
+          <h2>Professional Experience — ChengshiLiHe Inc. (Shenzhen, China)</h2>
+          <p>
+            AI &amp; Robotics Intern (May 2026 – July 2026), with research supervision involving
+            the University of Oulu, Finland. Built Intent2Motion, translating spoken language into
+            validated robotic manipulation trajectories in ROS 2 and Gazebo across 6 robotic skills,
+            44 command variants, and 8 handled failure modes.
+          </p>
+          <a href="/work/intent2motion">Intent2Motion Case Study</a>
+          <a href="https://github.com/octorohan/intent2Motion">Intent2Motion GitHub</a>
+        </section>
+        <section>
+          <h2>Featured AI Engineering Systems</h2>
+          <article>
+            <h3>InferenceHub — Scalable LLM API Gateway</h3>
+            <p>
+              Eight-container distributed AI gateway with Nginx, two FastAPI replicas, atomic Redis
+              Lua rate limiting and caching, complexity-aware routing, circuit breakers, and 165
+              automated tests.
+            </p>
+            <a href="/work/inferencehub">Read Case Study</a>
+            <a href="https://github.com/octorohan/InferenceHub">GitHub</a>
+          </article>
+          <article>
+            <h3>Intelligent Research Paper Assistant</h3>
+            <p>
+              Seven-node cyclical LangGraph RAG workspace with Qdrant semantic retrieval, Tavily
+              newer-evidence claim checking, SQLite persistence, and 0.981 DeepEval faithfulness.
+            </p>
+            <a href="/work/irpa">Read Case Study</a>
+            <a href="https://github.com/octorohan/Intelligent-Research-Paper-Assistant">GitHub</a>
+          </article>
+          <article>
+            <h3>Efficient Bilingual Small Language Model</h3>
+            <p>
+              CPU-trained 1.83M-parameter English–Hindi GPT with 8,192 SentencePiece Unigram pieces,
+              RoPE, RMSNorm, SwiGLU, and 1.7067 bits per byte (28.04% improvement).
+            </p>
+            <a href="/work/bilingual-slm">Read Case Study</a>
+            <a href="https://github.com/octorohan/Efficient-Multilingual-SLM">GitHub</a>
+          </article>
+          <article>
+            <h3>AI Financial Analyst (MCP &amp; Multi-Agent)</h3>
+            <p>
+              Persistent FastMCP stdio server pairing Planner/Critic Pydantic intent extraction with
+              deterministic pandas and NumPy financial analysis tools across 98 tests.
+            </p>
+            <a href="/work/financial-analyst-mcp">Read Case Study</a>
+            <a href="https://github.com/octorohan/financial-analyst-mcp">GitHub</a>
+          </article>
+        </section>
+        <section>
+          <h2>Contact &amp; Verification</h2>
+          <p>
+            Email: <a href="mailto:rohanforprogramming@gmail.com">rohanforprogramming@gmail.com</a> |
+            GitHub: <a href="https://github.com/octorohan">octorohan</a> | LinkedIn:
+            <a href="https://www.linkedin.com/in/rohan-datusalia-553ba02a2">Rohan Datusalia</a> |
+            <a href="/llms.txt">AI Agent Summary (llms.txt)</a>
+          </p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

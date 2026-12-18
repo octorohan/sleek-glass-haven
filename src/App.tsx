@@ -1,30 +1,31 @@
+import { Suspense, lazy } from 'react';
+import { ThemeProvider } from 'next-themes';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Index from './pages/Index';
+import NotFound from './pages/NotFound';
 
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-import CodingChallenges from "./pages/CodingChallenges";
+const CaseStudy = lazy(() => import('./pages/CaseStudy'));
+const ProjectArchive = lazy(() => import('./pages/ProjectArchive'));
 
-const queryClient = new QueryClient();
+const RouteFallback = () => (
+  <div className="min-h-screen bg-background text-foreground flex items-center justify-center text-sm font-mono text-muted-foreground">
+    Loading...
+  </div>
+);
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
+  <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+    <BrowserRouter>
+      <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/challenges" element={<CodingChallenges />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/work/:slug" element={<CaseStudy />} />
+          <Route path="/projects" element={<ProjectArchive />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+      </Suspense>
+    </BrowserRouter>
+  </ThemeProvider>
 );
 
 export default App;

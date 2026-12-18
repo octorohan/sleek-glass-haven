@@ -1,0 +1,24 @@
+# Rohan Datusalia — AI Engineer Portfolio
+
+> Final-year undergraduate at IIT Kharagpur (graduating 2027; B.Tech Hons. Chemical Engineering, Minor in Computer Science and Engineering). Builds agentic AI workflows, LLM inference infrastructure, compact language models, and voice-driven ROS 2 robotics. Previously AI & Robotics Intern at ChengshiLiHe Inc. (Shenzhen, China; May–July 2026) with research supervision involving the University of Oulu, Finland.
+
+- Role Focus: AI Engineer, Applied AI / Agentic AI Engineer, ML Infrastructure & LLM Systems Engineer, Machine Learning Engineer
+- Availability: Open to 2027 full-time roles (India & international) and selected freelance collaborations
+- Email: rohanforprogramming@gmail.com
+- GitHub: https://github.com/octorohan
+- LinkedIn: https://www.linkedin.com/in/rohan-datusalia-553ba02a2
+- Resume PDF: /Rohan_Resume.pdf
+- Complete Technical Dossier: /llms-full.txt
+
+## Main Pages
+
+- [Home Portfolio](/): Overview, interactive 3D Intent2Motion simulation, ChengshiLiHe Inc. internship, stacked interactive case-study previews, tools stack, background, and contact.
+- [All Projects Archive](/projects): Filterable archive across Generative AI, AI Infrastructure, Machine Learning, Robotics, Data Science, and Software Engineering.
+
+## Featured Engineering Case Studies
+
+- [Intent2Motion — Voice-to-Robot Manipulation](/work/intent2motion): Internship project translating everyday spoken commands into validated ROS 2 / Gazebo trajectories using FAISS+BM25 hybrid retrieval (0.7 / 0.3), Qwen 2.5 3B + Gemini planning, pronoun resolution, 6 skills, 44 command aliases, and 8 handled failure modes. Repository: https://github.com/octorohan/intent2Motion | Demo: https://youtu.be/Nq-7zlZv7U4
+- [InferenceHub — Scalable LLM API Gateway](/work/inferencehub): Eight-container distributed gateway (Nginx, 2 FastAPI replicas, Redis Lua atomic rate limits & cache, 4 simulator model containers across 3 tiers, Prometheus) with 6-signal complexity routing, 8s deadline budgets, circuit breakers, and 165 automated tests. Repository: https://github.com/octorohan/InferenceHub
+- [Intelligent Research Paper Assistant](/work/irpa): Cyclical 7-node LangGraph RAG agent with Qdrant 768-dim vectors, Tavily newer-evidence claim checking, SQLite checkpoints, and DeepEval metrics (0.981 faithfulness, 1.000 contextual recall, 0.991 answer relevancy across 10 test examples). Repository: https://github.com/octorohan/Intelligent-Research-Paper-Assistant
+- [Efficient Bilingual Small Language Model](/work/bilingual-slm): CPU-trained 1.83M-parameter English–Hindi GPT using lossless 8,192-piece SentencePiece Unigram tokenization (~4.6 bytes/token), RoPE, RMSNorm, SwiGLU, and Newton-Schulz Muon/Adam ablations achieving 1.7067 bits per byte (28.04% improvement over 2.3718 baseline in 2,000 steps). Repository: https://github.com/octorohan/Efficient-Multilingual-SLM
+- [AI Financial Analyst (MCP & Multi-Agent)](/work/financial-analyst-mcp): Persistent stdio FastMCP server separating Planner/Critic Pydantic intent extraction from deterministic pandas/NumPy/yfinance financial tools (96.0% accuracy across 23 eval prompts, setup overhead reduced from 3.9s to 2.3ms / 99.94%, 98 automated tests). Repository: https://github.com/octorohan/financial-analyst-mcp

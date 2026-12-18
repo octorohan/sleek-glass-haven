@@ -1,125 +1,119 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Clapperboard } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SITE_CONFIG } from '@/data/portfolio';
 
-import React, { useRef } from 'react';
-import SkillBar from './SkillBar';
-import { 
-  BrainCircuit, 
-  CodeXml, 
-  Database, 
-  GitBranch, 
-  Globe,
-  LayoutGrid, 
-  Server 
-} from 'lucide-react';
+gsap.registerPlugin(ScrollTrigger);
 
 const About: React.FC = () => {
+  const [slateMode, setSlateMode] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  
+  const portraitWrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 90%',
+          once: true,
+        },
+        defaults: { ease: 'power3.out' },
+      });
+
+      tl.from(portraitWrapRef.current, {
+        clipPath: 'inset(10% 0 10% 0 round 16px)',
+        scale: 1.04,
+        opacity: 0,
+        duration: 0.7,
+      }).from(
+        '[data-about-stagger]',
+        { y: 16, opacity: 0, duration: 0.5, stagger: 0.08 },
+        '-=0.45'
+      );
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="about" ref={sectionRef} className="py-24 relative overflow-hidden">
-      {/* Gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-background/95 -z-10"></div>
-      <div className="absolute inset-0 opacity-[0.03] bg-noise mix-blend-overlay -z-10"></div>
-      
-      <div className="section-container">
-        <div className="text-center mb-16">
-          <h2 className="heading-lg mb-4">About Me</h2>
-          <div className="w-20 h-1 bg-primary mx-auto rounded-full mb-6"></div>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            A passionate frontend developer with a keen interest in building responsive web applications 
-            and continuously learning new technologies.
-          </p>
-        </div>
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          <div className="glass p-8 rounded-2xl">
-            <h3 className="heading-md mb-6">Who I Am</h3>
-            
-            <div className="space-y-4 text-gray-300">
-              <p>
-                I'm a dedicated frontend developer with a strong foundation in modern web technologies. 
-                As an IIT Kharagpur student, I'm continuously honing my skills in solving complex problems 
-                and building efficient, user-friendly interfaces.
-              </p>
-              
-              <p>
-                My passion lies in creating responsive and interactive web applications. 
-                I enjoy working with React and modern CSS frameworks to build interfaces that
-                not only function well but also provide exceptional user experiences.
-              </p>
-              
-              <p className="font-semibold text-white">
-                Looking to collaborate on challenging projects that will help me grow as a developer
-                and expand my skill set in the web development ecosystem.
-              </p>
+    <section id="about" ref={sectionRef} className="py-12 sm:py-16 hairline-rule">
+      <div className="editorial-container">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Authentic Portrait */}
+          <div className="md:col-span-4 space-y-2.5">
+            <div
+              ref={portraitWrapRef}
+              className="relative aspect-square max-w-[260px] rounded-2xl overflow-hidden border border-border bg-card group stage-surface"
+            >
+              <img
+                src={SITE_CONFIG.portraitPath}
+                alt="Rohan Datusalia"
+                width={600}
+                height={600}
+                loading="lazy"
+                decoding="async"
+                className={`w-full h-full object-cover object-top transition-transform duration-500 ${
+                  slateMode ? 'scale-[1.03]' : ''
+                }`}
+              />
+              {slateMode && (
+                <div
+                  className="pointer-events-none absolute inset-3 border border-primary/50 rounded-lg flex items-end justify-between p-2"
+                  aria-hidden="true"
+                >
+                  <span className="font-mono text-[9px] uppercase tracking-wider bg-black/70 text-white px-1.5 py-0.5 rounded">
+                    24fps
+                  </span>
+                  <span className="font-mono text-[9px] uppercase tracking-wider bg-black/70 text-white px-1.5 py-0.5 rounded">
+                    IIT KGP · Director&apos;s Cut
+                  </span>
+                </div>
+              )}
             </div>
+
+            {/* Subtle Filmmaking-Inspired Interaction */}
+            <button
+              type="button"
+              onClick={() => setSlateMode((s) => !s)}
+              className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground hover:text-primary transition-colors"
+            >
+              <Clapperboard className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                {slateMode ? '24fps · Scriptwriting & Short Films (2024–2026)' : 'Take 04 · Behind the systems'}
+              </span>
+            </button>
           </div>
-          
-          <div className="glass p-8 rounded-2xl">
-            <h3 className="heading-md mb-6">Technical Expertise</h3>
-            
-            <div className="space-y-6">
-              <SkillBar 
-                name="Frontend Development" 
-                percentage={90} 
-                color="bg-blue-500" 
-                icon={<LayoutGrid size={18} />}
-                delay={300}
-              />
-              
-              <SkillBar 
-                name="Backend & API Development" 
-                percentage={40} 
-                color="bg-green-500" 
-                icon={<Server size={18} />}
-                delay={500}
-                note="Currently learning"
-              />
-              
-              <SkillBar 
-                name="AI & Machine Learning" 
-                percentage={30} 
-                color="bg-purple-500" 
-                icon={<BrainCircuit size={18} />}
-                delay={700}
-                note="Beginner level"
-              />
-              
-              <SkillBar 
-                name="Database Design" 
-                percentage={45} 
-                color="bg-yellow-500" 
-                icon={<Database size={18} />}
-                delay={900}
-                note="Currently learning"
-              />
-              
-              <SkillBar 
-                name="Web Sockets & Real-time Apps" 
-                percentage={35} 
-                color="bg-pink-500" 
-                icon={<Globe size={18} />}
-                delay={1100}
-                note="Beginner level"
-              />
-              
-              <SkillBar 
-                name="DevOps & CI/CD" 
-                percentage={25} 
-                color="bg-teal-500" 
-                icon={<GitBranch size={18} />}
-                delay={1300}
-                note="Currently exploring"
-              />
-              
-              <SkillBar 
-                name="System Architecture" 
-                percentage={30} 
-                color="bg-orange-500" 
-                icon={<CodeXml size={18} />}
-                delay={1500}
-                note="Actively learning"
-              />
-            </div>
+
+          {/* Editorial Bio + Education + Concise Achievements */}
+          <div className="md:col-span-8 space-y-6 max-w-2xl">
+            <h2 data-about-stagger className="section-heading font-semibold text-foreground">
+              About
+            </h2>
+
+            <p data-about-stagger className="text-base sm:text-lg text-foreground/90 leading-relaxed">
+              I&apos;m Rohan, a final-year undergraduate at IIT Kharagpur who enjoys building AI
+              systems and understanding how they work underneath. Last summer, I built a
+              language-driven robotics system in Shenzhen. Outside engineering, I write scripts and
+              make short films.
+            </p>
+
+            <p data-about-stagger className="font-mono text-xs sm:text-sm text-muted-foreground">
+              IIT Kharagpur · B.Tech Chemical Engineering · Computer Science minor · 2027
+            </p>
+
+            <ul data-about-stagger className="space-y-2 pt-2 border-t border-border text-sm text-muted-foreground">
+              <li className="text-foreground/90">Third place — Open IIT Data Analytics</li>
+              <li className="text-foreground/90">
+                Three consecutive years of filmmaking podium finishes, including scriptwriting
+                recognition
+              </li>
+            </ul>
           </div>
         </div>
       </div>

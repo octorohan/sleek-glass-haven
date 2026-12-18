@@ -1,69 +1,26 @@
-# Welcome to your Lovable project
+# Rohan — AI Engineer Portfolio
 
-## Project info
+Personal website for **Rohan** (`@octorohan`), AI Engineer graduating from IIT Kharagpur in 2027.
 
-**URL**: https://lovable.dev/projects/8e9cf213-c5c6-4782-a9b5-57fa998b4c62
+## Architecture
 
-## How can I edit this code?
+- `/` — Compact editorial homepage (~250–350 body words) featuring an interactive browser simulation of *Intent2Motion*, compact internship entry, 2x2 visual project gallery, curated tools, concise about section, and contact.
+- `/work/:slug` — Shareable engineering case studies with progressive disclosure and interactive architecture views (`intent2motion`, `inferencehub`, `irpa`, `bilingual-slm`, `financial-analyst-mcp`).
+- `/projects` — Filterable archive of verified repositories and competition projects.
+- `/Rohan_Resume.pdf` — Public PDF resume.
 
-There are several ways of editing your application.
+## Local Development
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/8e9cf213-c5c6-4782-a9b5-57fa998b4c62) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Verification
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with .
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/8e9cf213-c5c6-4782-a9b5-57fa998b4c62) and click on Share -> Publish.
-
-## I want to use a custom domain - is that possible?
-
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+```bash
+npm run typecheck
+npm run lint
+npm run build
+npm run preview
+```
